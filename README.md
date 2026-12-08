@@ -13,6 +13,7 @@ All contents are for use on that site only. Do not download, repost, modify, or 
 | 檔案 File | 用途 Used for |
 | --- | --- |
 | `p0.dat` ～ `p7.dat` | 網站圖片（已編碼，僅供網頁顯示）：開場畫面、走動小人、關係圖與店主頭像、城區與學院場景、桌寵輪播 · Site images (encoded, for in-page display only): opening screen, walking mascots, portraits, scene cards, desktop pet slides |
+| `c0.dat` ～ `c7.dat` | 角色圖（已編碼，僅供網頁顯示）：首頁合照、六位角色與城中店主的輪播 · Character art (encoded, for in-page display only): home group picture, character and townsfolk slideshows |
 | `intro.js` | 開場信箋、導覽影片、主頁效果與圖片載入的程式 · Opening letter, film, home page effects and image loader |
 | `pets.js` | 網站角色小人的程式 · Mascot script |
 | `intro.mp4` | 維倫導覽開場影片 · Opening tour film |
