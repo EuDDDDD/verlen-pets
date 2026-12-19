@@ -225,13 +225,22 @@ function pkUnpack(buf) {
   head.forEach(function (e) { PK[e[0]] = new Blob([u.subarray(off + e[2], off + e[2] + e[3])], { type: e[1] }); });
 }
 function pkFetch() { return fetch('pocket.dat?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(pkUnpack); }
-var PKURL = {};
 function pkTry(n) { return pkFetch().catch(function (e) { if (n >= 3) throw e; return new Promise(function (r) { setTimeout(r, 1500 * (n + 1)); }).then(function () { return pkTry(n + 1); }); }); }
 var PKREADY = pkTry(0); /* up to 3 retries if the download fails */
+/* short-lived address, cancelled once shown; if a hidden picture later fails to reload it is shown again (up to 3 times) */
+function pkShow(im, n) {
+  var t = URL.createObjectURL(PK[n]);
+  var d = function () { URL.revokeObjectURL(t); im.removeEventListener('load', d); im.removeEventListener('error', d); };
+  im.addEventListener('load', d); im.addEventListener('error', d); im.src = t;
+}
+document.addEventListener('error', function (ev) {
+  var im = ev.target, n = im && im.getAttribute && im.getAttribute('data-eu');
+  if (!n || im.tagName !== 'IMG' || !PK[n] || (im.__heal = (im.__heal || 0) + 1) > 3) return;
+  setTimeout(function () { pkShow(im, n); }, 0);
+}, true);
 function pkFill(im) {
   var n = im.getAttribute('data-eu'); if (!n || !PK[n] || im.__eu === n) return;
-  /* one lasting address per picture (a cancelled one broke pictures the browser reloaded later, 12/19) */
-  im.__eu = n; im.src = PKURL[n] || (PKURL[n] = URL.createObjectURL(PK[n]));
+  im.__eu = n; pkShow(im, n);
 }
 /* each citizen's frames are made once and kept, so switching characters just moves ready pictures in */
 function frameSet(id) {
