@@ -9,9 +9,10 @@
   var VER = '4', EAGER = ['p0'];
   var LIST = {"p0":"intro-poster.jpg|intro-emblem.png|grey_walk1.webp|grey_walk2.webp|grey_front.webp|grey_up.webp|grey_upl1.webp|grey_upl2.webp|grey_upl3.webp|grey_upr1.webp|grey_upr2.webp|grey_upr3.webp|euduo_walk1.webp|euduo_walk2.webp|euduo_front.webp|euduo_up.webp|euduo_upl1.webp|euduo_upl2.webp|euduo_upl3.webp|euduo_upr1.webp|euduo_upr2.webp|euduo_upr3.webp|johnny_walk1.webp|johnny_walk2.webp|johnny_front.webp|johnny_up.webp|johnny_upl1.webp|johnny_upl2.webp|johnny_upl3.webp|johnny_upr1.webp|johnny_upr2.webp|johnny_upr3.webp|nico_walk1.webp|nico_walk2.webp|nico_front.webp|nico_up.webp|nico_upl1.webp|nico_upl2.webp|nico_upl3.webp|nico_upr1.webp|nico_upr2.webp|nico_upr3.webp|samuel_walk1.webp|samuel_walk2.webp|samuel_front.webp|samuel_up.webp|samuel_upl1.webp|samuel_upl2.webp|samuel_upl3.webp|samuel_upr1.webp|samuel_upr2.webp|samuel_upr3.webp|walter_walk1.webp|walter_walk2.webp|walter_front.webp|walter_up.webp|walter_upl1.webp|walter_upl2.webp|walter_upl3.webp|walter_upr1.webp|walter_upr2.webp|walter_upr3.webp","p1":"rel_euduo.webp|rel_grey.webp|rel_johnny.webp|rel_nico.webp|rel_samuel.webp|rel_townsfolk.webp|rel_walter.webp|townsfolk_dante.webp|townsfolk_hugo.webp|townsfolk_nina.webp|townsfolk_tang.webp","p2":"sc_market.webp|sc_clock.webp|sc_curio.webp|sc_teahouse.webp|sc_ink.webp|sc_raven.webp","p3":"sc_arcade.webp|sc_emporium.webp|sc_honey.webp|sc_cafe.webp|sc_theatre.webp|sc_lumiere.webp","p4":"sc_gearbay.webp|sc_quay.webp|sc_tavern.webp","p5":"sc_fest_spring.webp|sc_fest_summer.webp|sc_fest_autumn.webp|sc_fest_winter.webp|sc_fest_15th.webp","p6":"sc_main.webp|sc_library.webp|sc_workshop.webp|sc_dining.webp|sc_hall.webp|sc_courtyard.webp|sc_lift.webp","p7":"pets_snow.webp|pets_tavern.webp|pets_reading.webp|pets_rain.webp|pets_shelf.webp|pets_cake.webp|pets_autumn.webp","c0":"ch_group.webp","c1":"ch_grey_1.webp|ch_grey_2.webp|ch_grey_3.webp|ch_grey_4.webp|ch_grey_5.webp|ch_grey_collar.webp|ch_grey_rain.webp|ch_grey_pet.webp","c2":"ch_euduo_1.webp|ch_euduo_2.webp|ch_euduo_3.webp|ch_euduo_collar.webp|ch_euduo_rain.webp|ch_euduo_pet.webp","c3":"ch_johnny_1.webp|ch_johnny_2.webp|ch_johnny_3.webp|ch_johnny_collar.webp|ch_johnny_rain.webp|ch_johnny_pet.webp","c4":"ch_samuel_1.webp|ch_samuel_2.webp|ch_samuel_collar.webp|ch_samuel_rain.webp|ch_samuel_pet.webp","c5":"ch_walter_1.webp|ch_walter_2.webp|ch_walter_collar.webp|ch_walter_rain.webp|ch_walter_pet.webp","c6":"ch_nico_1.webp|ch_nico_2.webp|ch_nico_collar.webp|ch_nico_rain.webp|ch_nico_pet.webp","c7":"ch_town_1.webp|ch_town_2.webp|ch_town_hugo.webp|ch_town_nina.webp|ch_town_dante.webp|ch_town_tang.webp|ch_town_pet.webp"}, MAP = {};
   Object.keys(LIST).forEach(function (p) { LIST[p].split('|').forEach(function (n) { MAP[n] = p; }); });
-  var blobs = {}, urls = {}, waits = {}, packs = {};
-  /* <img> gets its own short-lived address that is cancelled once the picture is on screen, so the link shown in
-     DevTools no longer opens; CSS backgrounds keep a lasting one */
+  var blobs = {}, urls = {}, waits = {}, packs = {}, tries = {};
+  /* every picture keeps one lasting address. (Until 12/19 an <img> got a short-lived one that was cancelled once shown,
+     but browsers sometimes drop a hidden picture from memory and reload it later, which then failed and left the
+     image broken until the page was refreshed.) */
   function url(nm) { return urls[nm] || (urls[nm] = URL.createObjectURL(blobs[nm])); }
   function seed(n) { var h = 2166136261, s = 'EuDDDDD:' + n; for (var i = 0; i !== s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h || 1; }
   function unpack(name, buf) {
@@ -30,18 +31,14 @@
     if (waits[nm]) { waits[nm].forEach(function (f) { f(url(nm)); }); delete waits[nm]; }
   }
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var n = e.target.getAttribute('data-eu') || e.target.getAttribute('data-eu-bg'); if (MAP[n]) load(MAP[n]); });
+    es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var n = e.target.getAttribute('data-eu') || e.target.getAttribute('data-eu-bg'); if (MAP[n]) load(MAP[n]).catch(function () {}); });
   }, { rootMargin: '600px' }) : null;
   function fill(el) {
     var a = el.getAttribute('data-eu'), b = el.getAttribute('data-eu-bg');
-    if (a && blobs[a] && el.__eu !== a) {
-      el.__eu = a; var t = URL.createObjectURL(blobs[a]);
-      var done = function () { URL.revokeObjectURL(t); el.removeEventListener('load', done); el.removeEventListener('error', done); };
-      el.addEventListener('load', done); el.addEventListener('error', done); el.src = t;
-    }
+    if (a && blobs[a] && el.__eu !== a) { el.__eu = a; el.src = url(a); }
     if (b && blobs[b] && el.__eub !== b) { el.__eub = b; el.style.backgroundImage = 'url("' + url(b) + '")'; }
     var n = a || b;
-    if (n && !blobs[n] && MAP[n] && !packs[MAP[n]]) { if (io) io.observe(el); else load(MAP[n]); }
+    if (n && !blobs[n] && MAP[n] && !packs[MAP[n]]) { if (io) io.observe(el); else load(MAP[n]).catch(function () {}); }
   }
   function scan(root) {
     if (!root || root.nodeType !== 1) return;
@@ -50,7 +47,12 @@
   }
   function load(p) {
     if (!packs[p]) packs[p] = fetch(BASE + p + '.dat?v=' + VER).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-      .then(function (b) { unpack(p, b); }).catch(function (e) { delete packs[p]; throw e; });
+      .then(function (b) { unpack(p, b); }).catch(function (e) {
+        /* a pack that failed to download (slow or dropped connection) is tried again a little later, up to 3 times */
+        delete packs[p]; tries[p] = (tries[p] || 0) + 1;
+        if (tries[p] <= 3) setTimeout(function () { scan(document.documentElement); }, 1500 * tries[p]);
+        throw e;
+      });
     return packs[p];
   }
   window.EUPK = {
