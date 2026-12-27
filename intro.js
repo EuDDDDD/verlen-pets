@@ -601,20 +601,20 @@
       '@media (hover:hover){.vwd-pin:hover b{background:#E2C48E;color:#2A2015}.vwd-pin:hover img{animation-play-state:paused}}',
       '@keyframes vwd-sway{0%,56%,100%{transform:rotate(0)}62%{transform:rotate(-7deg)}70%{transform:rotate(6deg)}78%{transform:rotate(-4deg)}86%{transform:rotate(3deg)}93%{transform:rotate(-1deg)}}',
       '@media (prefers-reduced-motion:reduce){.vwd-pin img{animation:none}}',
-      '.vwd-card{display:block;width:100%;margin:1.6rem 0;box-sizing:border-box;border-radius:.75rem;overflow:hidden;border:1px solid rgba(201,164,106,.45)!important;background:#14110E;text-align:left;text-decoration:none!important;transition:border-color .2s,box-shadow .2s}',
+      '.vwd-card{display:block;width:100%;margin:1.6rem 0;box-sizing:border-box;border-radius:.75rem;overflow:hidden;border:1px solid rgba(201,164,106,.45)!important;background:#14110E;text-align:left}',
       '.vwd-card>img{display:block;width:100%;height:auto;aspect-ratio:1024/377;background:#1d1813;border-radius:0}',
       '.vwd-t{display:flex;align-items:center;gap:1rem;padding:.8rem 1rem .85rem}',
-      '.vwd-t>span{flex:1;min-width:0}',
+      '.vwd-t>span:first-child{flex:1;min-width:0}',
       '.vwd-t b,.vwd-t i,.vwd-t em{display:block;font-family:' + FF + '}',
       '.vwd-t b{color:#C9A46A;font-weight:700;font-size:max(14px,.9rem);line-height:1.5;letter-spacing:.08em}',
       '.vwd-t b small{margin-left:.35em;font-weight:400;font-style:italic;font-size:.82em;letter-spacing:.04em}',
       '.vwd-t em{margin-top:.1rem;color:#EDE6DA;font-style:normal;font-weight:400;font-size:max(11px,.75rem);line-height:1.7}',
       '.vwd-t i{color:#A89E90;font-style:italic;font-weight:400;font-size:max(11px,.7rem);line-height:1.5}',
-      '.vwd-t u{flex:none;padding:.6rem 1.15rem;border-radius:2rem;text-decoration:none;background:linear-gradient(#E6CC96,#C9A46A);color:#2A1D12;font:700 max(12px,.75rem)/1.3 ' + FF + ';letter-spacing:.08em;white-space:nowrap;transition:background .2s}',
-      '.vwd-soon .vwd-t u{background:none;color:#A89E90;font-weight:400;box-shadow:inset 0 0 0 1px rgba(168,158,144,.55)}',
-      'a.vwd-card:focus-visible{outline:2px solid #E6CC96;outline-offset:2px}',
-      '@media (hover:hover){a.vwd-card:hover{border-color:#C9A46A!important;box-shadow:0 .3rem 1.2rem rgba(201,164,106,.18)}a.vwd-card:hover .vwd-t u{background:#F7ECD6}}',
-      '@media (max-width:480px){.vwd-t{gap:.7rem;padding:.75rem .85rem}.vwd-t u{padding:.55rem .85rem}}'
+      '.vwd-go{flex:none;display:inline-block;padding:.6rem 1.15rem;border:0!important;border-radius:2rem;text-decoration:none!important;background:linear-gradient(#E6CC96,#C9A46A);color:#2A1D12!important;font:700 max(12px,.75rem)/1.3 ' + FF + ';letter-spacing:.08em;white-space:nowrap;transition:box-shadow .2s,filter .2s}',
+      '.vwd-soon .vwd-go{background:none;color:#A89E90!important;font-weight:400;box-shadow:inset 0 0 0 1px rgba(168,158,144,.55)}',
+      'a.vwd-go:focus-visible{outline:2px solid #E6CC96;outline-offset:2px}',
+      '@media (hover:hover){a.vwd-go:hover{filter:brightness(1.12);box-shadow:0 0 0 3px rgba(247,236,214,.2),0 0 1.1rem rgba(230,204,150,.5)}}',
+      '@media (max-width:480px){.vwd-t{gap:.7rem;padding:.75rem .85rem}.vwd-go{padding:.55rem .85rem}}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(s);
   }
@@ -636,9 +636,9 @@
     var g = document.querySelector('#verlen-section .gallery-component');
     if (!g) return false;
     if (document.querySelector('.vwd-card')) return true;
-    var c = document.createElement(WANDER ? 'a' : 'div'); c.className = 'vwd-card' + (WANDER ? '' : ' vwd-soon');
-    if (WANDER) out(c);
-    c.innerHTML = '<img data-eu="wander.webp" alt="維倫漫遊 Wander Verlen" draggable="false"><span class="vwd-t"><span><b>維倫漫遊<small>Wander Verlen</small></b><em>推開小房子的門，帶你漫遊維倫各個角落。</em><i>Open a little door and wander every corner of Verlen.</i></span><u>' + (WANDER ? '開始漫遊' : '即將開放') + '</u></span>';
+    var c = document.createElement('div'); c.className = 'vwd-card' + (WANDER ? '' : ' vwd-soon');
+    c.innerHTML = '<img data-eu="wander.webp" alt="維倫漫遊 Wander Verlen" draggable="false"><span class="vwd-t"><span><b>維倫漫遊<small>Wander Verlen</small></b><em>推開小房子的門，帶你漫遊維倫各個角落。</em><i>Open a little door and wander every corner of Verlen.</i></span>' + (WANDER ? '<a class="vwd-go">開始漫遊</a>' : '<span class="vwd-go">即將開放</span>') + '</span>';
+    if (WANDER) out(c.querySelector('.vwd-go'));
     g.parentNode.insertBefore(c, g.nextSibling);
     return true;
   }
