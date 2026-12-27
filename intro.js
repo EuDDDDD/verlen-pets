@@ -7,7 +7,7 @@
   if (window.EUPK) return;
   var cs = document.currentScript, BASE = (cs && cs.src) ? cs.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '') : 'https://euddddd.github.io/verlen-pets/';
   var VER = '7', EAGER = ['p0'];
-  var LIST = {"p0":"intro-poster.jpg|intro-emblem.png|grey_walk1.webp|grey_walk2.webp|grey_front.webp|grey_up.webp|grey_upl1.webp|grey_upl2.webp|grey_upl3.webp|grey_upr1.webp|grey_upr2.webp|grey_upr3.webp|euduo_walk1.webp|euduo_walk2.webp|euduo_front.webp|euduo_up.webp|euduo_upl1.webp|euduo_upl2.webp|euduo_upl3.webp|euduo_upr1.webp|euduo_upr2.webp|euduo_upr3.webp|johnny_walk1.webp|johnny_walk2.webp|johnny_front.webp|johnny_up.webp|johnny_upl1.webp|johnny_upl2.webp|johnny_upl3.webp|johnny_upr1.webp|johnny_upr2.webp|johnny_upr3.webp|nico_walk1.webp|nico_walk2.webp|nico_front.webp|nico_up.webp|nico_upl1.webp|nico_upl2.webp|nico_upl3.webp|nico_upr1.webp|nico_upr2.webp|nico_upr3.webp|samuel_walk1.webp|samuel_walk2.webp|samuel_front.webp|samuel_up.webp|samuel_upl1.webp|samuel_upl2.webp|samuel_upl3.webp|samuel_upr1.webp|samuel_upr2.webp|samuel_upr3.webp|walter_walk1.webp|walter_walk2.webp|walter_front.webp|walter_up.webp|walter_upl1.webp|walter_upl2.webp|walter_upl3.webp|walter_upr1.webp|walter_upr2.webp|walter_upr3.webp","p1":"rel_euduo.webp|rel_grey.webp|rel_johnny.webp|rel_nico.webp|rel_samuel.webp|rel_townsfolk.webp|rel_walter.webp|townsfolk_dante.webp|townsfolk_hugo.webp|townsfolk_nina.webp|townsfolk_tang.webp","p2":"sc_market.webp|sc_clock.webp|sc_curio.webp|sc_teahouse.webp|sc_ink.webp|sc_raven.webp","p3":"sc_arcade.webp|sc_emporium.webp|sc_honey.webp|sc_cafe.webp|sc_theatre.webp|sc_lumiere.webp","p4":"sc_gearbay.webp|sc_quay.webp|sc_tavern.webp","p5":"sc_fest_spring.webp|sc_fest_summer.webp|sc_fest_autumn.webp|sc_fest_winter.webp|sc_fest_15th.webp","p6":"sc_main.webp|sc_library.webp|sc_workshop.webp|sc_dining.webp|sc_hall.webp|sc_courtyard.webp|sc_lift.webp","p7":"pets_snow.webp|pets_tavern.webp|pets_reading.webp|pets_rain.webp|pets_shelf.webp|pets_cake.webp|pets_autumn.webp","c0":"ch_group.webp","c1":"ch_grey_1.webp|ch_grey_3.webp|ch_grey_4.webp|ch_grey_5.webp|ch_grey_cg.webp|ch_grey_collar.webp|ch_grey_rain.webp|ch_grey_full.webp|ch_grey_pet.webp","c2":"ch_euduo_1.webp|ch_euduo_2.webp|ch_euduo_3.webp|ch_euduo_cg.webp|ch_euduo_collar.webp|ch_euduo_rain.webp|ch_euduo_full.webp|ch_euduo_pet.webp","c3":"ch_johnny_1.webp|ch_johnny_2.webp|ch_johnny_3.webp|ch_johnny_cg.webp|ch_johnny_collar.webp|ch_johnny_rain.webp|ch_johnny_full.webp|ch_johnny_pet.webp","c4":"ch_samuel_1.webp|ch_samuel_2.webp|ch_samuel_cg.webp|ch_samuel_collar.webp|ch_samuel_rain.webp|ch_samuel_full.webp|ch_samuel_pet.webp","c5":"ch_walter_1.webp|ch_walter_2.webp|ch_walter_cg.webp|ch_walter_collar.webp|ch_walter_rain.webp|ch_walter_full.webp|ch_walter_pet.webp","c6":"ch_nico_1.webp|ch_nico_2.webp|ch_nico_cg.webp|ch_nico_collar.webp|ch_nico_rain.webp|ch_nico_full.webp|ch_nico_pet.webp","c7":"ch_town_1.webp|ch_town_2.webp|ch_town_3.webp|ch_town_hugo.webp|ch_town_hugo_full.webp|ch_town_nina.webp|ch_town_nina_full.webp|ch_town_dante.webp|ch_town_dante_full.webp|ch_town_tang.webp|ch_town_tang_full.webp|ch_town_pet.webp"}, MAP = {};
+  var LIST = {"p0":"intro-poster.jpg|intro-emblem.png|grey_walk1.webp|grey_walk2.webp|grey_front.webp|grey_up.webp|grey_upl1.webp|grey_upl2.webp|grey_upl3.webp|grey_upr1.webp|grey_upr2.webp|grey_upr3.webp|euduo_walk1.webp|euduo_walk2.webp|euduo_front.webp|euduo_up.webp|euduo_upl1.webp|euduo_upl2.webp|euduo_upl3.webp|euduo_upr1.webp|euduo_upr2.webp|euduo_upr3.webp|johnny_walk1.webp|johnny_walk2.webp|johnny_front.webp|johnny_up.webp|johnny_upl1.webp|johnny_upl2.webp|johnny_upl3.webp|johnny_upr1.webp|johnny_upr2.webp|johnny_upr3.webp|nico_walk1.webp|nico_walk2.webp|nico_front.webp|nico_up.webp|nico_upl1.webp|nico_upl2.webp|nico_upl3.webp|nico_upr1.webp|nico_upr2.webp|nico_upr3.webp|samuel_walk1.webp|samuel_walk2.webp|samuel_front.webp|samuel_up.webp|samuel_upl1.webp|samuel_upl2.webp|samuel_upl3.webp|samuel_upr1.webp|samuel_upr2.webp|samuel_upr3.webp|walter_walk1.webp|walter_walk2.webp|walter_front.webp|walter_up.webp|walter_upl1.webp|walter_upl2.webp|walter_upl3.webp|walter_upr1.webp|walter_upr2.webp|walter_upr3.webp","p1":"rel_euduo.webp|rel_grey.webp|rel_johnny.webp|rel_nico.webp|rel_samuel.webp|rel_townsfolk.webp|rel_walter.webp|townsfolk_dante.webp|townsfolk_hugo.webp|townsfolk_nina.webp|townsfolk_tang.webp","p2":"sc_market.webp|sc_clock.webp|sc_curio.webp|sc_teahouse.webp|sc_ink.webp|sc_raven.webp","p3":"sc_arcade.webp|sc_emporium.webp|sc_honey.webp|sc_cafe.webp|sc_theatre.webp|sc_lumiere.webp","p4":"sc_gearbay.webp|sc_quay.webp|sc_tavern.webp","p5":"sc_fest_spring.webp|sc_fest_summer.webp|sc_fest_autumn.webp|sc_fest_winter.webp|sc_fest_15th.webp","p6":"sc_main.webp|sc_library.webp|sc_workshop.webp|sc_dining.webp|sc_hall.webp|sc_courtyard.webp|sc_lift.webp","p7":"pets_snow.webp|pets_tavern.webp|pets_reading.webp|pets_rain.webp|pets_shelf.webp|pets_cake.webp|pets_autumn.webp","c0":"ch_group.webp","c1":"ch_grey_1.webp|ch_grey_3.webp|ch_grey_4.webp|ch_grey_5.webp|ch_grey_cg.webp|ch_grey_collar.webp|ch_grey_rain.webp|ch_grey_full.webp|ch_grey_pet.webp","c2":"ch_euduo_1.webp|ch_euduo_2.webp|ch_euduo_3.webp|ch_euduo_cg.webp|ch_euduo_collar.webp|ch_euduo_rain.webp|ch_euduo_full.webp|ch_euduo_pet.webp","c3":"ch_johnny_1.webp|ch_johnny_2.webp|ch_johnny_3.webp|ch_johnny_cg.webp|ch_johnny_collar.webp|ch_johnny_rain.webp|ch_johnny_full.webp|ch_johnny_pet.webp","c4":"ch_samuel_1.webp|ch_samuel_2.webp|ch_samuel_cg.webp|ch_samuel_collar.webp|ch_samuel_rain.webp|ch_samuel_full.webp|ch_samuel_pet.webp","c5":"ch_walter_1.webp|ch_walter_2.webp|ch_walter_cg.webp|ch_walter_collar.webp|ch_walter_rain.webp|ch_walter_full.webp|ch_walter_pet.webp","c6":"ch_nico_1.webp|ch_nico_2.webp|ch_nico_cg.webp|ch_nico_collar.webp|ch_nico_rain.webp|ch_nico_full.webp|ch_nico_pet.webp","c7":"ch_town_1.webp|ch_town_2.webp|ch_town_3.webp|ch_town_hugo.webp|ch_town_hugo_full.webp|ch_town_nina.webp|ch_town_nina_full.webp|ch_town_dante.webp|ch_town_dante_full.webp|ch_town_tang.webp|ch_town_tang_full.webp|ch_town_pet.webp","p8":"wander.webp|ic_wander.webp"}, MAP = {};
   Object.keys(LIST).forEach(function (p) { LIST[p].split('|').forEach(function (n) { MAP[n] = p; }); });
   var blobs = {}, urls = {}, waits = {}, packs = {}, tries = {};
   /* <img> gets its own short-lived address that is cancelled once the picture is on screen, so the link shown in
@@ -581,4 +581,71 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark);
   else mark();
   window.addEventListener('load', mark);
+})();
+
+/* 維倫漫遊 Wander Verlen: two ways in, added by this script (nothing to paste in Carrd).
+   1. home page: a little map on the lower right of the city picture (only shown once WANDER has an address)
+   2. #verlen page: a picture card right under the city map (says 即將開放 / Coming soon until then)
+   To open it to visitors, put the address between the quotes of WANDER. */
+(function () {
+  var WANDER = '';
+  if (window.__vwd) return; window.__vwd = 1;
+  var FF = '"Winky Rough","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  function style() {
+    var s = document.createElement('style');
+    s.textContent = [
+      '.vwd-pin{position:absolute;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.6rem .6rem .5rem;box-sizing:border-box;line-height:1;text-decoration:none!important;border:0!important;-webkit-tap-highlight-color:transparent}',
+      '.vwd-pin img{display:block;width:3.35rem!important;height:auto!important;aspect-ratio:160/144;border-radius:0!important;filter:drop-shadow(0 .18rem .35rem rgba(0,0,0,.75));transform-origin:50% 90%;animation:vwd-sway 4.2s ease-in-out infinite}',
+      '.vwd-pin b{padding:.26rem .6rem;border-radius:1rem;background:rgba(20,17,14,.84);border:1px solid rgba(201,164,106,.75);color:#E6CC96;font:700 max(11px,.7rem)/1.3 ' + FF + ';letter-spacing:.08em;white-space:nowrap;transition:background .2s,color .2s}',
+      '.vwd-pin:focus-visible{outline:2px solid #E6CC96;outline-offset:-3px;border-radius:.6rem}',
+      '@media (hover:hover){.vwd-pin:hover b{background:#E2C48E;color:#2A2015}.vwd-pin:hover img{animation-play-state:paused}}',
+      '@keyframes vwd-sway{0%,56%,100%{transform:rotate(0)}62%{transform:rotate(-7deg)}70%{transform:rotate(6deg)}78%{transform:rotate(-4deg)}86%{transform:rotate(3deg)}93%{transform:rotate(-1deg)}}',
+      '@media (prefers-reduced-motion:reduce){.vwd-pin img{animation:none}}',
+      '.vwd-card{display:block;width:100%;margin:1.6rem 0;box-sizing:border-box;border-radius:.75rem;overflow:hidden;border:1px solid rgba(201,164,106,.45)!important;background:#14110E;text-align:left;text-decoration:none!important;transition:border-color .2s,box-shadow .2s}',
+      '.vwd-card>img{display:block;width:100%;height:auto;aspect-ratio:1024/377;background:#1d1813;border-radius:0}',
+      '.vwd-t{display:flex;align-items:center;gap:1rem;padding:.8rem 1rem .85rem}',
+      '.vwd-t>span{flex:1;min-width:0}',
+      '.vwd-t b,.vwd-t i,.vwd-t em{display:block;font-family:' + FF + '}',
+      '.vwd-t b{color:#C9A46A;font-weight:700;font-size:max(14px,.9rem);line-height:1.5;letter-spacing:.08em}',
+      '.vwd-t b small{margin-left:.35em;font-weight:400;font-style:italic;font-size:.82em;letter-spacing:.04em}',
+      '.vwd-t em{margin-top:.1rem;color:#EDE6DA;font-style:normal;font-weight:400;font-size:max(11px,.75rem);line-height:1.7}',
+      '.vwd-t i{color:#A89E90;font-style:italic;font-weight:400;font-size:max(11px,.7rem);line-height:1.5}',
+      '.vwd-t u{flex:none;padding:.6rem 1.15rem;border-radius:2rem;text-decoration:none;background:linear-gradient(#E6CC96,#C9A46A);color:#2A1D12;font:700 max(12px,.75rem)/1.3 ' + FF + ';letter-spacing:.08em;white-space:nowrap;transition:background .2s}',
+      '.vwd-soon .vwd-t u{background:none;color:#A89E90;font-weight:400;box-shadow:inset 0 0 0 1px rgba(168,158,144,.55)}',
+      'a.vwd-card:focus-visible{outline:2px solid #E6CC96;outline-offset:2px}',
+      '@media (hover:hover){a.vwd-card:hover{border-color:#C9A46A!important;box-shadow:0 .3rem 1.2rem rgba(201,164,106,.18)}a.vwd-card:hover .vwd-t u{background:#F7ECD6}}',
+      '@media (max-width:480px){.vwd-t{gap:.7rem;padding:.75rem .85rem}.vwd-t u{padding:.55rem .85rem}}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function out(a) { a.href = WANDER; a.target = '_blank'; a.rel = 'noopener'; }
+  function pin() {
+    var more = document.querySelector('#home-section a[href="#verlen"]'), box = more, fr = null;
+    if (!more) return false;
+    /* the city picture is the one that shares a block with this MORE button */
+    while (box && box.id !== 'home-section' && !(fr = box.querySelector('.image-component > .frame'))) box = box.parentElement;
+    if (!fr) return false;
+    if (fr.querySelector('.vwd-pin')) return true;
+    var a = document.createElement('a'); a.className = 'vwd-pin'; out(a);
+    a.setAttribute('aria-label', '維倫漫遊 Wander Verlen');
+    a.innerHTML = '<img data-eu="ic_wander.webp" alt="" draggable="false"><b>維倫漫遊</b>';
+    fr.style.position = 'relative'; fr.appendChild(a);
+    return true;
+  }
+  function card() {
+    var g = document.querySelector('#verlen-section .gallery-component');
+    if (!g) return false;
+    if (document.querySelector('.vwd-card')) return true;
+    var c = document.createElement(WANDER ? 'a' : 'div'); c.className = 'vwd-card' + (WANDER ? '' : ' vwd-soon');
+    if (WANDER) out(c);
+    c.innerHTML = '<img data-eu="wander.webp" alt="維倫漫遊 Wander Verlen" draggable="false"><span class="vwd-t"><span><b>維倫漫遊<small>Wander Verlen</small></b><em>推開小房子的門，帶你漫遊維倫各個角落。</em><i>Open a little door and wander every corner of Verlen.</i></span><u>' + (WANDER ? '開始漫遊' : '即將開放') + '</u></span>';
+    g.parentNode.insertBefore(c, g.nextSibling);
+    return true;
+  }
+  function go() {
+    style();
+    var n = 0;
+    (function again() { var p = !WANDER || pin(), k = card(); if (!(p && k) && ++n < 40) setTimeout(again, 250); })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
