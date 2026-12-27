@@ -588,7 +588,7 @@
    2. #verlen page: a picture card right under the city map (says 即將開放 / Coming soon until then)
    To open it to visitors, put the address between the quotes of WANDER. */
 (function () {
-  var WANDER = '';
+  var WANDER = 'https://euddddd.github.io/wander-verlen/';
   if (window.__vwd) return; window.__vwd = 1;
   var FF = '"Winky Rough","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
   function style() {
