@@ -18,10 +18,11 @@ The same notice heads every `.dat` pack and the top of `intro.js`, `pets.js` and
 
 | 檔案 File | 用途 Used for |
 | --- | --- |
-| `p0.dat` ～ `p10.dat` | 網站圖片（已編碼，僅供網頁顯示）：開場畫面、走動小人、關係圖與店主頭像、城區與學院場景、桌寵輪播、維倫漫遊與新生手冊入口、行事曆 · Site images (encoded, for in-page display only): opening screen, walking mascots, portraits, scene cards, desktop pet slides, Wander Verlen and handbook links, calendar |
+| `p0.dat` ～ `p12.dat` | 網站圖片（已編碼，僅供網頁顯示）：開場畫面、走動小人、關係圖與店主頭像、城區與學院場景、桌寵輪播、維倫漫遊與新生手冊入口、行事曆（含字型與貼紙） · Site images (encoded, for in-page display only): opening screen, walking mascots, portraits, scene cards, desktop pet slides, Wander Verlen and handbook links, calendar |
 | `c0.dat` ～ `c7.dat` | 角色圖（已編碼，僅供網頁顯示）：首頁合照、六位角色與城中店主的輪播 · Character art (encoded, for in-page display only): home group picture, character and townsfolk slideshows |
 | `intro.js` | 開場信箋、導覽影片、主頁效果與圖片載入的程式 · Opening letter, film, home page effects and image loader |
 | `serif.woff2` | 網站用到的中文襯線字（Noto Serif TC 子集，SIL OFL 1.1 授權） · Subset of Noto Serif TC for in-page text (SIL Open Font License 1.1) |
+| `hand.woff2` | 行事曆手寫字（芫荽 Iansui 子集，SIL OFL 1.1 授權） · Handwriting on the calendar (subset of Iansui, SIL Open Font License 1.1) |
 | `winky.woff2`、`winky-i.woff2` | 網站英文字（Winky Rough 子集，SIL OFL 1.1 授權） · Subset of Winky Rough for English text (SIL Open Font License 1.1) |
 | `pets.js` | 網站角色小人的程式 · Mascot script |
 | `intro.mp4` | 維倫導覽開場影片 · Opening tour film |
