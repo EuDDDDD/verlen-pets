@@ -675,7 +675,7 @@
     /* below the text that follows the buttons */
     var at = ul.nextElementSibling && ul.nextElementSibling.classList.contains('text-component') ? ul.nextElementSibling : ul;
     var c = document.createElement('div'); c.className = 'vwd-card vhb-card';
-    c.innerHTML = '<img data-eu="handbook.webp" alt="河鐘學院新生手冊 Student Handbook" draggable="false"><span class="vwd-t"><span><b>河鐘學院新生手冊<small>Student Handbook</small></b><em>學生證、行事曆、同學名冊與聊天指令，都收在這本手冊裡。</em><i>Your student ID, calendar, roster and chat commands, all in one little book.</i></span><a class="vwd-go">領取手冊</a></span>';
+    c.innerHTML = '<img data-eu="handbook.webp" alt="河鐘學院新生手冊 Student Handbook" draggable="false"><span class="vwd-t"><span><b>河鐘學院新生手冊<small>Student Handbook</small></b><em>快速入學，你要的資訊一本就夠！</em><i>New here? This one little book has it all.</i></span><a class="vwd-go">領取手冊</a></span>';
     out(c.querySelector('.vwd-go'));
     at.parentNode.insertBefore(c, at.nextSibling);
     return true;
@@ -688,6 +688,24 @@
     (function again() { var a = pin(), b = card(); if (!(a && b) && ++n < 40) setTimeout(again, 250); })();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* Chinese serif for the line under the title, the mascots' bubbles, the relationship map and the opening letter.
+   Google Fonts sends it in many small pieces, so on a slow connection those lines flashed in the system font.
+   serif.woff2 is one small file with just the characters used here (Noto Serif TC, SIL Open Font License 1.1);
+   anything missing from it still comes from Google Fonts. winky.woff2 and winky-i.woff2 are Winky Rough (same licence),
+   the English text of the site, kept here for the same reason. */
+(function () {
+  if (window.__vsf) return; window.__vsf = 1;
+  var me = [].slice.call(document.querySelectorAll('script[src*="intro.js"]')).pop();
+  var base = me ? me.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '') : 'https://euddddd.github.io/verlen-pets/';
+  var F = '"Verlen Serif","Noto Serif TC","Songti TC","Microsoft JhengHei",serif!important';
+  var s = document.createElement('style');
+  s.textContent = '@font-face{font-family:"Verlen Serif";font-weight:500;font-display:block;src:url("' + base + 'serif.woff2?v=1") format("woff2")}' +
+    ['', '-i'].map(function (i) { return '@font-face{font-family:"Winky Rough";font-weight:300 700;font-style:' + (i ? 'italic' : 'normal') + ';font-display:swap;src:url("' + base + 'winky' + i + '.woff2?v=1") format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2190-2193}'; }).join('') +
+    'body .vn-now,body .vr-map,body #vlp-bubble .vlp-say,body #vl-intro .vl-name-zh,body #vl-intro .vl-open,body #vl-intro .vl-hint,body #vl-intro .vl-skip{font-family:' + F + '}';
+  (document.head || document.documentElement).appendChild(s);
+  if (document.fonts && document.fonts.load) document.fonts.load('500 16px "Verlen Serif"', '維倫');
 })();
 
 /* Scene cards (academy, old town, new town, quay, festivals): they are 640px wide on wide windows, but at
