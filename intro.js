@@ -649,3 +649,14 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+/* Scene cards (academy, old town, new town, quay, festivals): they are 640px wide on wide windows, but at
+   some window sizes the page column is narrower than that and the card got cut off. Keep them inside the column. */
+(function () {
+  if (window.__vlfit) return; window.__vlfit = 1;
+  var s = document.createElement('style');
+  s.textContent = '@media (min-width:760px){' + ['vls', 'vlol', 'vlne', 'vlba', 'vlfe'].map(function (k) {
+    return 'body #' + k + ' .' + k + '-c{flex-basis:min(640px,100%)}body #' + k + ' .' + k + '-trk{padding-inline:max(7%,calc(50% - 320px))}';
+  }).join('') + '}';
+  (document.head || document.documentElement).appendChild(s);
+})();
