@@ -7,7 +7,7 @@
   if (window.EUPK) return;
   var cs = document.currentScript, BASE = (cs && cs.src) ? cs.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '') : 'https://euddddd.github.io/verlen-pets/';
   var VER = '7', EAGER = ['p0'];
-  var LIST = {"p0":"intro-poster.jpg|intro-emblem.png|grey_walk1.webp|grey_walk2.webp|grey_front.webp|grey_up.webp|grey_upl1.webp|grey_upl2.webp|grey_upl3.webp|grey_upr1.webp|grey_upr2.webp|grey_upr3.webp|euduo_walk1.webp|euduo_walk2.webp|euduo_front.webp|euduo_up.webp|euduo_upl1.webp|euduo_upl2.webp|euduo_upl3.webp|euduo_upr1.webp|euduo_upr2.webp|euduo_upr3.webp|johnny_walk1.webp|johnny_walk2.webp|johnny_front.webp|johnny_up.webp|johnny_upl1.webp|johnny_upl2.webp|johnny_upl3.webp|johnny_upr1.webp|johnny_upr2.webp|johnny_upr3.webp|nico_walk1.webp|nico_walk2.webp|nico_front.webp|nico_up.webp|nico_upl1.webp|nico_upl2.webp|nico_upl3.webp|nico_upr1.webp|nico_upr2.webp|nico_upr3.webp|samuel_walk1.webp|samuel_walk2.webp|samuel_front.webp|samuel_up.webp|samuel_upl1.webp|samuel_upl2.webp|samuel_upl3.webp|samuel_upr1.webp|samuel_upr2.webp|samuel_upr3.webp|walter_walk1.webp|walter_walk2.webp|walter_front.webp|walter_up.webp|walter_upl1.webp|walter_upl2.webp|walter_upl3.webp|walter_upr1.webp|walter_upr2.webp|walter_upr3.webp","p1":"rel_euduo.webp|rel_grey.webp|rel_johnny.webp|rel_nico.webp|rel_samuel.webp|rel_townsfolk.webp|rel_walter.webp|townsfolk_dante.webp|townsfolk_hugo.webp|townsfolk_nina.webp|townsfolk_tang.webp","p2":"sc_market.webp|sc_clock.webp|sc_curio.webp|sc_teahouse.webp|sc_ink.webp|sc_raven.webp","p3":"sc_arcade.webp|sc_emporium.webp|sc_honey.webp|sc_cafe.webp|sc_theatre.webp|sc_lumiere.webp","p4":"sc_gearbay.webp|sc_quay.webp|sc_tavern.webp","p5":"sc_fest_spring.webp|sc_fest_summer.webp|sc_fest_autumn.webp|sc_fest_winter.webp|sc_fest_15th.webp","p6":"sc_main.webp|sc_library.webp|sc_workshop.webp|sc_dining.webp|sc_hall.webp|sc_courtyard.webp|sc_lift.webp","p7":"pets_snow.webp|pets_tavern.webp|pets_reading.webp|pets_rain.webp|pets_shelf.webp|pets_cake.webp|pets_autumn.webp","c0":"ch_group.webp","c1":"ch_grey_1.webp|ch_grey_3.webp|ch_grey_4.webp|ch_grey_5.webp|ch_grey_cg.webp|ch_grey_collar.webp|ch_grey_rain.webp|ch_grey_full.webp|ch_grey_pet.webp","c2":"ch_euduo_1.webp|ch_euduo_2.webp|ch_euduo_3.webp|ch_euduo_cg.webp|ch_euduo_collar.webp|ch_euduo_rain.webp|ch_euduo_full.webp|ch_euduo_pet.webp","c3":"ch_johnny_1.webp|ch_johnny_2.webp|ch_johnny_3.webp|ch_johnny_cg.webp|ch_johnny_collar.webp|ch_johnny_rain.webp|ch_johnny_full.webp|ch_johnny_pet.webp","c4":"ch_samuel_1.webp|ch_samuel_2.webp|ch_samuel_cg.webp|ch_samuel_collar.webp|ch_samuel_rain.webp|ch_samuel_full.webp|ch_samuel_pet.webp","c5":"ch_walter_1.webp|ch_walter_2.webp|ch_walter_cg.webp|ch_walter_collar.webp|ch_walter_rain.webp|ch_walter_full.webp|ch_walter_pet.webp","c6":"ch_nico_1.webp|ch_nico_2.webp|ch_nico_cg.webp|ch_nico_collar.webp|ch_nico_rain.webp|ch_nico_full.webp|ch_nico_pet.webp","c7":"ch_town_1.webp|ch_town_2.webp|ch_town_3.webp|ch_town_hugo.webp|ch_town_hugo_full.webp|ch_town_nina.webp|ch_town_nina_full.webp|ch_town_dante.webp|ch_town_dante_full.webp|ch_town_tang.webp|ch_town_tang_full.webp|ch_town_pet.webp","p8":"wander.webp|ic_wander.webp","p9":"ic_handbook.webp|handbook.webp"}, MAP = {};
+  var LIST = {"p0":"intro-poster.jpg|intro-emblem.png|grey_walk1.webp|grey_walk2.webp|grey_front.webp|grey_up.webp|grey_upl1.webp|grey_upl2.webp|grey_upl3.webp|grey_upr1.webp|grey_upr2.webp|grey_upr3.webp|euduo_walk1.webp|euduo_walk2.webp|euduo_front.webp|euduo_up.webp|euduo_upl1.webp|euduo_upl2.webp|euduo_upl3.webp|euduo_upr1.webp|euduo_upr2.webp|euduo_upr3.webp|johnny_walk1.webp|johnny_walk2.webp|johnny_front.webp|johnny_up.webp|johnny_upl1.webp|johnny_upl2.webp|johnny_upl3.webp|johnny_upr1.webp|johnny_upr2.webp|johnny_upr3.webp|nico_walk1.webp|nico_walk2.webp|nico_front.webp|nico_up.webp|nico_upl1.webp|nico_upl2.webp|nico_upl3.webp|nico_upr1.webp|nico_upr2.webp|nico_upr3.webp|samuel_walk1.webp|samuel_walk2.webp|samuel_front.webp|samuel_up.webp|samuel_upl1.webp|samuel_upl2.webp|samuel_upl3.webp|samuel_upr1.webp|samuel_upr2.webp|samuel_upr3.webp|walter_walk1.webp|walter_walk2.webp|walter_front.webp|walter_up.webp|walter_upl1.webp|walter_upl2.webp|walter_upl3.webp|walter_upr1.webp|walter_upr2.webp|walter_upr3.webp","p1":"rel_euduo.webp|rel_grey.webp|rel_johnny.webp|rel_nico.webp|rel_samuel.webp|rel_townsfolk.webp|rel_walter.webp|townsfolk_dante.webp|townsfolk_hugo.webp|townsfolk_nina.webp|townsfolk_tang.webp","p2":"sc_market.webp|sc_clock.webp|sc_curio.webp|sc_teahouse.webp|sc_ink.webp|sc_raven.webp","p3":"sc_arcade.webp|sc_emporium.webp|sc_honey.webp|sc_cafe.webp|sc_theatre.webp|sc_lumiere.webp","p4":"sc_gearbay.webp|sc_quay.webp|sc_tavern.webp","p5":"sc_fest_spring.webp|sc_fest_summer.webp|sc_fest_autumn.webp|sc_fest_winter.webp|sc_fest_15th.webp","p6":"sc_main.webp|sc_library.webp|sc_workshop.webp|sc_dining.webp|sc_hall.webp|sc_courtyard.webp|sc_lift.webp","p7":"pets_snow.webp|pets_tavern.webp|pets_reading.webp|pets_rain.webp|pets_shelf.webp|pets_cake.webp|pets_autumn.webp","c0":"ch_group.webp","c1":"ch_grey_1.webp|ch_grey_3.webp|ch_grey_4.webp|ch_grey_5.webp|ch_grey_cg.webp|ch_grey_collar.webp|ch_grey_rain.webp|ch_grey_full.webp|ch_grey_pet.webp","c2":"ch_euduo_1.webp|ch_euduo_2.webp|ch_euduo_3.webp|ch_euduo_cg.webp|ch_euduo_collar.webp|ch_euduo_rain.webp|ch_euduo_full.webp|ch_euduo_pet.webp","c3":"ch_johnny_1.webp|ch_johnny_2.webp|ch_johnny_3.webp|ch_johnny_cg.webp|ch_johnny_collar.webp|ch_johnny_rain.webp|ch_johnny_full.webp|ch_johnny_pet.webp","c4":"ch_samuel_1.webp|ch_samuel_2.webp|ch_samuel_cg.webp|ch_samuel_collar.webp|ch_samuel_rain.webp|ch_samuel_full.webp|ch_samuel_pet.webp","c5":"ch_walter_1.webp|ch_walter_2.webp|ch_walter_cg.webp|ch_walter_collar.webp|ch_walter_rain.webp|ch_walter_full.webp|ch_walter_pet.webp","c6":"ch_nico_1.webp|ch_nico_2.webp|ch_nico_cg.webp|ch_nico_collar.webp|ch_nico_rain.webp|ch_nico_full.webp|ch_nico_pet.webp","c7":"ch_town_1.webp|ch_town_2.webp|ch_town_3.webp|ch_town_hugo.webp|ch_town_hugo_full.webp|ch_town_nina.webp|ch_town_nina_full.webp|ch_town_dante.webp|ch_town_dante_full.webp|ch_town_tang.webp|ch_town_tang_full.webp|ch_town_pet.webp","p8":"wander.webp|ic_wander.webp","p9":"ic_handbook.webp|handbook.webp","p10":"cal_09.webp|cal_10.webp|cal_11.webp|cal_12.webp|cal_01.webp|cal_02.webp|cal_03.webp|cal_04.webp|cal_05.webp|cal_06.webp|cal_07.webp"}, MAP = {};
   Object.keys(LIST).forEach(function (p) { LIST[p].split('|').forEach(function (n) { MAP[n] = p; }); });
   var blobs = {}, urls = {}, waits = {}, packs = {}, tries = {};
   /* <img> gets its own short-lived address that is cancelled once the picture is on screen, so the link shown in
@@ -701,11 +701,115 @@
   var base = me ? me.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '') : 'https://euddddd.github.io/verlen-pets/';
   var F = '"Verlen Serif","Noto Serif TC","Songti TC","Microsoft JhengHei",serif!important';
   var s = document.createElement('style');
-  s.textContent = '@font-face{font-family:"Verlen Serif";font-weight:500;font-display:block;src:url("' + base + 'serif.woff2?v=1") format("woff2")}' +
+  s.textContent = '@font-face{font-family:"Verlen Serif";font-weight:500;font-display:block;src:url("' + base + 'serif.woff2?v=2") format("woff2")}' +
     ['', '-i'].map(function (i) { return '@font-face{font-family:"Winky Rough";font-weight:300 700;font-style:' + (i ? 'italic' : 'normal') + ';font-display:swap;src:url("' + base + 'winky' + i + '.woff2?v=1") format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2190-2193}'; }).join('') +
     'body .vn-now,body .vr-map,body #vlp-bubble .vlp-say,body #vl-intro .vl-name-zh,body #vl-intro .vl-open,body #vl-intro .vl-hint,body #vl-intro .vl-skip{font-family:' + F + '}';
   (document.head || document.documentElement).appendChild(s);
   if (document.fonts && document.fonts.load) document.fonts.load('500 16px "Verlen Serif"', '維倫');
+})();
+
+/* Tear-off academic calendar: replaces the month list on the courses page. Tap a page (or wait) to tear it off.
+   The original list is kept behind the "全年" button. */
+(function () {
+  if (window.__vtc) return; window.__vtc = 1;
+  /* [tab, number, zh, en, picture, [[date, zh, en], ...]] */
+  var M = [
+    ['9', '9', '九月', 'September', 'cal_09', [['', '開學典禮', 'Opening ceremony'], ['', '社團招新週', 'Club recruiting week']]],
+    ['10', '10', '十月', 'October', 'cal_10', [['10/15', '期中考', 'Midterms'], ['10/22–28', '工藝博覽週成果展', 'Craft Exhibition Week']]],
+    ['11', '11', '十一月', 'November', 'cal_11', [['', '演講與辯論比賽', 'Speech and debate contests']]],
+    ['12', '12', '十二月', 'December', 'cal_12', [['12/10', '期末考', 'Finals'], ['', '冬季舞會', 'Winter Ball']]],
+    ['1', '1', '一月', 'January', 'cal_01', [['', '寒假', 'Winter break']]],
+    ['2', '2', '二月', 'February', 'cal_02', [['', '下學期開學', 'Spring term begins'], ['', '校外參訪週', 'Field week']]],
+    ['3', '3', '三月', 'March', 'cal_03', [['3/15', '期中考', 'Midterms'], ['', '全校徵文比賽', 'School writing contest']]],
+    ['4', '4', '四月', 'April', 'cal_04', [['', '賽船節學院隊選拔', 'Regatta team trials'], ['4/20', '賽船節', 'Regatta Festival']]],
+    ['5', '5', '五月', 'May', 'cal_05', [['', '學院運動會', 'Sports day']]],
+    ['6', '6', '六月', 'June', 'cal_06', [['6/10', '期末考', 'Finals'], ['6/20', '畢業典禮與畢業舞會', 'Graduation and ball']]],
+    ['7–8', '7–8', '七、八月', 'July – August', 'cal_07', [['', '暑假', 'Summer break'], ['7/6', '開閘節', 'Floodgate Festival']]]
+  ];
+  var EVERY = 8000, REST = 20000, TEAR = 950;
+  var SERIF = '"Verlen Serif","Noto Serif TC","Songti TC","Microsoft JhengHei",serif', SANS = '"Winky Rough","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  /* ragged top edge of a torn page, and the matching stub that stays under the binding */
+  var top = [], stub = [];
+  for (var i = 0; i <= 40; i++) { var y = [3, 7, 4, 8, 2, 6, 9, 4, 7, 3][i % 10]; top.push((i * 2.5) + '% ' + y + 'px'); stub.unshift((i * 2.5) + '% ' + (y + 5) + 'px'); }
+  var CSS = [
+    '.vtc{max-width:27.5rem;margin:.4rem auto 0;font-family:' + SANS + ';text-align:center;-webkit-tap-highlight-color:transparent}',
+    '.vtc-pad{position:relative;padding-top:2.5rem}',
+    '.vtc-bar{position:absolute;left:-.45rem;right:-.45rem;top:0;height:2.7rem;z-index:6;border-radius:.45rem;background:linear-gradient(#4a3524,#2c1f15);border:1px solid rgba(201,164,106,.65);box-shadow:0 .3rem .7rem rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;color:#E2C48E;font:500 max(12px,.72rem)/1 ' + SERIF + ';letter-spacing:.22em}',
+    '.vtc-bar::before,.vtc-bar::after{content:"";width:.62rem;height:.62rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e3b8,#b58a4a 60%,#6d4e25);box-shadow:0 1px 3px rgba(0,0,0,.6);position:absolute;left:1.1rem}',
+    '.vtc-bar::after{left:auto;right:1.1rem}',
+    '.vtc-stub{position:absolute;left:0;right:0;top:2.6rem;height:14px;z-index:5;background:#d9c7a2;clip-path:polygon(0 0,100% 0,' + stub.join(',') + ');opacity:0;transition:opacity .2s;pointer-events:none}',
+    '.vtc.tore .vtc-stub{opacity:1}',
+    '.vtc-pages{display:grid;position:relative;filter:drop-shadow(0 .5rem 1rem rgba(0,0,0,.45))}',
+    '.vtc-pages::before,.vtc-pages::after{content:"";position:absolute;left:.25rem;right:.25rem;bottom:-.3rem;height:1.5rem;background:#d3c09a;border-radius:0 0 .3rem .3rem}',
+    '.vtc-pages::after{left:.5rem;right:.5rem;bottom:-.55rem;background:#b9a57e;z-index:-1}',
+    '.vtc-p{grid-area:1/1;position:relative;visibility:hidden;display:flex;flex-direction:column;overflow:hidden;border-radius:0 0 .3rem .3rem;color:#33261a;background:linear-gradient(170deg,#f7edd6,#eddfc0);text-align:left;cursor:pointer;transform-origin:100% 0;z-index:1}',
+    '.vtc-p.nx{visibility:visible;z-index:2}.vtc-p.on{visibility:visible;z-index:3}',
+    '.vtc-p img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#2b2118;border-radius:0}',
+    '.vtc-b{flex:1;display:grid;grid-template-columns:7.2rem minmax(0,1fr);align-items:center;padding:.9rem 1.1rem 2.1rem;min-height:9.2rem;box-sizing:border-box}',
+    '.vtc-m{text-align:center;padding-right:.9rem;border-right:1px solid rgba(120,90,50,.35)}',
+    '.vtc-n{display:block;font:500 3.6rem/1 ' + SERIF + ';color:#6b4a22;letter-spacing:-.02em;white-space:nowrap}.vtc-n.w{font-size:2.7rem;line-height:1.33}',
+    '.vtc-z{display:block;margin-top:.35rem;font:500 max(14px,.9rem)/1.3 ' + SERIF + ';letter-spacing:.12em}',
+    '.vtc-e{display:block;font-style:italic;font-size:max(11px,.72rem);line-height:1.4;color:#85704f}',
+    '.vtc-l{padding-left:1rem;display:grid;gap:.6rem}',
+    '.vtc-l div{font:500 max(15px,1rem)/1.45 ' + SERIF + '}',
+    '.vtc-l time{display:inline-block;margin-right:.45em;padding:0 .5em;border-radius:1em;background:#6b4a22;color:#f7edd6;font:700 max(11px,.74rem)/1.6 ' + SANS + ';vertical-align:.1em;white-space:nowrap}',
+    '.vtc-l em{display:block;font:italic 400 max(12px,.78rem)/1.45 ' + SANS + ';color:#85704f}',
+    '.vtc-t{position:absolute;right:0;bottom:0;padding:.55rem .95rem .6rem 1.6rem;border:0;background:linear-gradient(135deg,transparent 1.05rem,#d9c49a 1.1rem,#efe0bd);color:#6b4a22;font:700 max(12px,.74rem)/1.3 ' + SANS + ';letter-spacing:.08em;cursor:pointer}',
+    '@media (hover:hover){.vtc-p.on:hover{transform:perspective(900px) rotateX(1.5deg) rotate(-.2deg);transition:transform .25s}}',
+    '.vtc-p.off{visibility:visible;z-index:4;pointer-events:none;clip-path:polygon(' + top.join(',') + ',100% 100%,0 100%);animation:vtc-tear ' + TEAR + 'ms cubic-bezier(.45,.05,.7,.6) forwards}',
+    '.vtc-p.back{visibility:visible;z-index:4;pointer-events:none;animation:vtc-tear ' + TEAR * .7 + 'ms cubic-bezier(.45,.05,.7,.6) reverse forwards}',
+    '@keyframes vtc-tear{0%{transform:perspective(900px) rotateX(0) rotate(0);opacity:1}22%{transform:perspective(900px) rotateX(14deg) rotate(-1.5deg)}42%{transform:perspective(900px) translate(-.4rem,.7rem) rotateX(8deg) rotate(-5deg);opacity:1}72%{opacity:1}100%{transform:perspective(900px) translate(-3.5rem,58%) rotateX(-12deg) rotate(-17deg);opacity:0}}',
+    '.vtc-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:1.35rem 0 0}',
+    '.vtc-nav button{min-width:2.15rem;height:2.15rem;padding:0 .5rem;border-radius:2rem;border:1px solid rgba(201,164,106,.4);background:none;color:#A89E90;font:400 max(13px,.78rem)/1 ' + SANS + ';cursor:pointer;transition:background .2s,color .2s}',
+    '.vtc-nav button.on{background:#C9A46A;border-color:#C9A46A;color:#2A1D12;font-weight:700}',
+    '@media (hover:hover){.vtc-nav button:not(.on):hover{color:#E6CC96;border-color:#C9A46A}}',
+    '.vtc button:focus-visible{outline:2px solid #E6CC96;outline-offset:2px}',
+    '.vtc-y{display:block;margin:.8rem auto 0;padding:.45rem 1.1rem;border:0;background:none;color:#C9A46A;font:400 max(13px,.78rem)/1.4 ' + SANS + ';letter-spacing:.06em;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}',
+    '.vtc.year .vtc-pad,.vtc.year .vtc-nav{display:none}.vac.vtc-hide{display:none}',
+    '@media (max-width:480px){.vtc-b{grid-template-columns:5.6rem minmax(0,1fr);padding:.8rem .8rem 2.2rem}.vtc-m{padding-right:.6rem}.vtc-l{padding-left:.75rem}.vtc-n{font-size:3rem}.vtc-n.w{font-size:2.1rem;line-height:1.43}.vtc-bar{left:-.3rem;right:-.3rem}}',
+    '@media (prefers-reduced-motion:reduce){.vtc-p.off,.vtc-p.back{animation-duration:1ms}.vtc-p.on:hover{transform:none}}'
+  ].join('\n');
+  function el(tag, cls, parent, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; if (parent) parent.appendChild(e); return e; }
+  function build(list) {
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    el('style', '', document.head).textContent = CSS;
+    var r = el('div', 'vtc'), pad = el('div', 'vtc-pad', r), bar = el('div', 'vtc-bar', pad, '河鐘學院行事曆');
+    el('div', 'vtc-stub', pad);
+    var box = el('div', 'vtc-pages', pad), nav = el('div', 'vtc-nav', r), ps = [], bs = [];
+    M.forEach(function (m, i) {
+      var p = el('div', 'vtc-p', box), im = el('img', '', p); im.alt = ''; im.draggable = false; im.setAttribute('data-eu', m[4] + '.webp');
+      var b = el('div', 'vtc-b', p), k = el('div', 'vtc-m', b), l = el('div', 'vtc-l', b);
+      el('span', 'vtc-n' + (m[1].length > 2 ? ' w' : ''), k, m[1]); el('span', 'vtc-z', k, m[2]); el('span', 'vtc-e', k, m[3]);
+      m[5].forEach(function (x) { var d = el('div', '', l); if (x[0]) el('time', '', d, x[0]); d.appendChild(document.createTextNode(x[1])); el('em', '', d, x[2]); });
+      var t = el('button', 'vtc-t', p, '撕下 Tear ›'); t.type = 'button'; t.setAttribute('aria-label', '撕下這一頁 Tear off this page');
+      p.addEventListener('click', function () { if (i === cur) { touch(); go((cur + 1) % M.length, 1); } });
+      ps.push(p);
+      var n = el('button', '', nav, m[0]); n.type = 'button'; n.setAttribute('aria-label', m[2] + ' ' + m[3]);
+      n.addEventListener('click', function () { touch(); if (i !== cur) go(i, i > cur ? 1 : -1); }); bs.push(n);
+    });
+    var yr = el('button', 'vtc-y', r, '看全年 Whole year'); yr.type = 'button';
+    yr.addEventListener('click', function () { var on = r.classList.toggle('year'); list.classList.toggle('vtc-hide', !on); yr.textContent = on ? '回到日曆 Back to calendar' : '看全年 Whole year'; touch(); if (on) r.parentNode.insertBefore(list, r); else r.parentNode.insertBefore(r, list); });
+    var cur = 0, busy = false, seen = false, over = false, last = Date.now();
+    function touch() { last = Date.now() + REST - EVERY; }
+    function mark() {
+      ps.forEach(function (p, i) { p.classList.toggle('on', i === cur); p.classList.toggle('nx', i === (cur + 1) % M.length); p.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); p.querySelector('button').tabIndex = i === cur ? 0 : -1; });
+      bs.forEach(function (b, i) { b.classList.toggle('on', i === cur); if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }
+    function go(to, dir) {
+      if (busy) return; busy = true;
+      var move = dir > 0 ? ps[cur] : ps[to], cls = dir > 0 ? 'off' : 'back', old = ps[cur], done = false;
+      if (dir > 0) { cur = to; mark(); r.classList.add('tore'); } else old.classList.add('nx');
+      move.classList.add(cls);
+      function end() { if (done) return; done = true; if (dir < 0) { cur = to; mark(); r.classList.toggle('tore', cur > 0); } move.classList.remove(cls); if (!cur) r.classList.remove('tore'); busy = false; }
+      move.addEventListener('animationend', end, { once: true }); setTimeout(end, still ? 60 : TEAR + 250);
+    }
+    r.addEventListener('mouseenter', function () { over = true; }); r.addEventListener('mouseleave', function () { over = false; last = Math.max(last, Date.now() - EVERY / 2); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var v = es[es.length - 1].isIntersecting; if (v && !seen) last = Math.max(last, Date.now()); seen = v; }, { threshold: .6 }).observe(pad);
+    if (!still) setInterval(function () { if (seen && !over && !document.hidden && !r.classList.contains('year') && Date.now() - last >= EVERY) { last = Date.now(); go((cur + 1) % M.length, 1); } }, 500);
+    mark(); list.classList.add('vtc-hide'); list.parentNode.insertBefore(r, list);
+  }
+  function start() { var n = 0; (function again() { var l = document.querySelector('#courses-section .vac'); if (l) build(l); else if (++n < 40) setTimeout(again, 250); })(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
 /* Scene cards (academy, old town, new town, quay, festivals): they are 640px wide on wide windows, but at
