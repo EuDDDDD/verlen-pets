@@ -190,11 +190,11 @@ footer { position: relative; z-index: 6; display: flex; flex-direction: column; 
     </div>
     <footer>
       <div class="hint" data-t="hint">點一下說話・按住拎起來</div>
-      <button class="dl" id="dl" type="button">
+      <a class="dl" id="dl" href="https://github.com/EuDDDDD/the-citizens-of-verlen/releases/latest" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#E9CB8C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2"/><path d="M12 6.6v14"/><path d="M8 9.6h8"/><path d="M4.5 13.5c.6 4.2 3.8 7 7.5 7s6.9-2.8 7.5-7"/><path d="M3 15l1.5-1.8 2 1.3M21 15l-1.5-1.8-2 1.3"/></g></svg>
         <span data-t="dl">下載電腦版</span>
-      </button>
-      <div class="more" data-t="more">✦ 享有更多功能，敬請期待 ✦</div>
+      </a>
+      <div class="more" data-t="more">✦ Windows 免費玩・番茄鐘、報時、朋友串門子 ✦</div>
     </footer>
   </div>
 </div>
@@ -266,12 +266,10 @@ var CAST = [["grey","格雷","Grey"],["euduo","語朵","Euduo"],["johnny","約�
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   /* ---------- language ---------- */
   var T = {
-    zh: { title: '✦ 維倫祕密市民 ✦', hint: '點一下說話・按住拎起來', dl: '下載電腦版', more: '✦ 享有更多功能，敬請期待 ✦', feel: '感受：',
-          dlToast: '✦ 電腦版即將開放下載 ✦\n番茄鐘陪讀、河鐘報時、朋友串門子……\n等你來探索。',
+    zh: { title: '✦ 維倫祕密市民 ✦', hint: '點一下說話・按住拎起來', dl: '下載電腦版', more: '✦ Windows 免費玩・番茄鐘、報時、朋友串門子 ✦', feel: '感受：',
           feelOn: '第一顆心已經收下了。', feelOff: '多陪陪他，感受會慢慢加深。', feelMore: '\n更深的心意，在電腦桌面上等你。\n※ 清除瀏覽器記錄，感受會重置喔！',
           play: '播放背景音樂', pause: '暫停背景音樂', pet: '點一下說話，按住可以拎起來', doc: '維倫祕密市民・口袋版' },
-    en: { title: '✦ Secret Citizens of Verlen ✦', hint: 'Tap to talk · Hold to lift', dl: 'Get the PC version', more: '✦ More to discover, coming soon ✦', feel: 'Feelings:',
-          dlToast: '✦ The PC version is coming soon ✦\nStudy timer, river bell chimes, visiting friends...\nall waiting for you to explore.',
+    en: { title: '✦ Secret Citizens of Verlen ✦', hint: 'Tap to talk · Hold to lift', dl: 'Get the PC version', more: '✦ Free for Windows · timer, chimes & visits ✦', feel: 'Feelings:',
           feelOn: 'The first heart is yours.', feelOff: 'Spend time with them,\nand their feelings will grow.', feelMore: '\nDeeper feelings await on your desktop.\n※ Clearing browser data resets them!',
           play: 'Play music', pause: 'Pause music', pet: 'Tap to talk, hold to lift', doc: 'Secret Citizens of Verlen · Pocket' }
   };
@@ -398,10 +396,6 @@ var CAST = [["grey","格雷","Grey"],["euduo","語朵","Euduo"],["johnny","約�
     toastEl.textContent = text; toastEl.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 3600);
   }
-  /* the desktop version is not public yet: the button only says so */
-  document.getElementById('dl').addEventListener('click', function () {
-    toast(t('dlToast'));
-  });
   feelEl.addEventListener('click', function () {
     toast((stage(cur()) ? t('feelOn') : t('feelOff')) + t('feelMore'));
   });
